@@ -10,11 +10,13 @@ Hola, soy **Jimena Gramajo**, Desarrolladora Frontend con 4 años de experiencia
 
 🌐 **Demo:** [gramajooo.github.io](https://gramajooo.github.io/Gramajooo/)
 
+🎨 **Portafolio de diseños:** [Behance](https://www.behance.net/gramajooo)
+
 📬 **Contacto:**
 [LinkedIn](https://www.linkedin.com/in/jimena-gramajo-3b50321a3) · [GitHub](https://github.com/Gramajooo) · [Email](mailto:gramajooo.dev@gmail.com)
 
 ---
 
 <p align="center">
-  Hecho con 💖 por <strong>Jimena Gramajo</strong>
+  Hecho por <strong>Jimena Gramajo</strong>
 </p>

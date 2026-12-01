@@ -1,29 +1,31 @@
 ---
-import { PERSONAL_INFO, NAV_LINKS } from '../constants';
+import { PERSONAL_INFO, NAV_LINKS } from "../constants";
 ---
 
-<header id="navbar" class="fixed top-0 inset-x-0 z-50 transition-all duration-300">
-  <div class="max-w-6xl mx-auto px-6 flex items-center justify-between py-4 transition-all duration-300" id="navbarContainer">
-    <!-- Logo -->
+<header
+  id="navbar"
+  class="fixed top-0 inset-x-0 z-50 transition-all duration-300"
+>
+  <div
+    class="max-w-6xl mx-auto px-6 flex items-center justify-between py-4 transition-all duration-300"
+    id="navbarContainer"
+  >
     <a href="#inicio" class="flex items-baseline gap-1 group">
       <span class="font-serif text-2xl font-black tracking-tight text-white group-hover:text-primary transition-colors brand-name">
         {PERSONAL_INFO.brandName}
       </span>
-      <span class="text-primary text-3xl leading-none font-black animate-pulse">.</span>
+      <span class="text-primary text-3xl leading-none font-black animate-pulse">
+        .
+      </span>
     </a>
 
-    <!-- Desktop nav -->
     <nav id="desktopNav" class="hidden md:flex items-center gap-7">
-      {NAV_LINKS.map(link => (
-        <a
-          href={link.href}
-          class={link.isCta ? 'nav-cta' : 'nav-link'}
-        >
+      {NAV_LINKS.map((link) => (
+        <a href={link.href} class={link.isCta ? "nav-cta" : "nav-link"}>
           {link.name}
         </a>
       ))}
 
-      <!-- Theme Toggle Button (Desktop) -->
       <button
         id="themeToggleDesktop"
         type="button"
@@ -36,9 +38,7 @@ import { PERSONAL_INFO, NAV_LINKS } from '../constants';
       </button>
     </nav>
 
-    <!-- Mobile controls (Theme toggle + Hamburger) -->
     <div class="flex items-center gap-3 md:hidden">
-      <!-- Theme Toggle Button (Mobile) -->
       <button
         id="themeToggleMobile"
         type="button"
@@ -50,7 +50,6 @@ import { PERSONAL_INFO, NAV_LINKS } from '../constants';
         <i class="fas fa-sun sun-icon text-amber-500 text-sm"></i>
       </button>
 
-      <!-- Mobile hamburger toggle -->
       <button
         id="navToggle"
         aria-label="Abrir menú"
@@ -64,16 +63,19 @@ import { PERSONAL_INFO, NAV_LINKS } from '../constants';
     </div>
   </div>
 
-  <!-- Mobile nav dropdown -->
   <div
     id="mobileNav"
     class="md:hidden overflow-hidden max-h-0 transition-all duration-300 ease-in-out bg-[#0a0a0f]/98 backdrop-blur-2xl border-t border-white/[0.08]"
   >
     <nav class="flex flex-col px-6 py-4 gap-1">
-      {NAV_LINKS.map(link => (
+      {NAV_LINKS.map((link) => (
         <a
           href={link.href}
-          class={link.isCta ? 'mobile-link text-primary font-semibold border-t border-white/10 pt-3 mt-2' : 'mobile-link'}
+          class={
+            link.isCta
+              ? "mobile-link text-primary font-semibold border-t border-white/10 pt-3 mt-2"
+              : "mobile-link"
+          }
         >
           {link.name}
         </a>
@@ -83,7 +85,6 @@ import { PERSONAL_INFO, NAV_LINKS } from '../constants';
 </header>
 
 <style>
-  /* Header default glass state */
   #navbar {
     background-color: rgba(10, 10, 15, 0.85);
     backdrop-filter: blur(16px);
@@ -94,7 +95,9 @@ import { PERSONAL_INFO, NAV_LINKS } from '../constants';
   #navbar.scrolled {
     background-color: rgba(10, 10, 15, 0.95);
     border-bottom: 1px solid rgba(232, 67, 147, 0.35);
-    box-shadow: 0 4px 24px rgba(0, 0, 0, 0.6), 0 1px 0 rgba(232, 67, 147, 0.2);
+    box-shadow:
+      0 4px 24px rgba(0, 0, 0, 0.6),
+      0 1px 0 rgba(232, 67, 147, 0.2);
   }
 
   .nav-link {
@@ -105,7 +108,7 @@ import { PERSONAL_INFO, NAV_LINKS } from '../constants';
     transition: color 0.3s ease;
   }
   .nav-link::after {
-    content: '';
+    content: "";
     position: absolute;
     bottom: -4px;
     left: 0;
@@ -153,7 +156,6 @@ import { PERSONAL_INFO, NAV_LINKS } from '../constants';
     color: #e84393;
   }
 
-  /* Theme toggle button: default dark mode styling (Indigo/Purple glow) */
   .theme-toggle {
     background: rgba(124, 58, 237, 0.18);
     border: 1px solid rgba(124, 58, 237, 0.45);
@@ -168,81 +170,78 @@ import { PERSONAL_INFO, NAV_LINKS } from '../constants';
 </style>
 
 <script>
-  const navbar = document.getElementById('navbar');
-  const navToggle = document.getElementById('navToggle');
-  const mobileNav = document.getElementById('mobileNav');
-  const bars = navToggle?.querySelectorAll<HTMLElement>('.toggle-bar');
-  const themeToggles = document.querySelectorAll('.theme-toggle');
+  const navbar = document.getElementById("navbar");
+  const navToggle = document.getElementById("navToggle");
+  const mobileNav = document.getElementById("mobileNav");
+  const bars = navToggle?.querySelectorAll<HTMLElement>(".toggle-bar");
+  const themeToggles = document.querySelectorAll(".theme-toggle");
 
-  // Control de Dark Mode / Light Mode con LocalStorage
   const handleThemeToggle = () => {
-    const isDark = document.documentElement.classList.contains('dark');
+    const isDark = document.documentElement.classList.contains("dark");
     if (isDark) {
-      document.documentElement.classList.remove('dark');
-      document.documentElement.classList.add('light');
-      localStorage.setItem('theme', 'light');
+      document.documentElement.classList.remove("dark");
+      document.documentElement.classList.add("light");
+      localStorage.setItem("theme", "light");
     } else {
-      document.documentElement.classList.remove('light');
-      document.documentElement.classList.add('dark');
-      localStorage.setItem('theme', 'dark');
+      document.documentElement.classList.remove("light");
+      document.documentElement.classList.add("dark");
+      localStorage.setItem("theme", "dark");
     }
   };
 
   themeToggles.forEach((btn) => {
-    btn.addEventListener('click', handleThemeToggle);
+    btn.addEventListener("click", handleThemeToggle);
   });
 
-  // Control de scroll limpio
   const handleScroll = () => {
     if (!navbar) return;
     if (window.scrollY > 20) {
-      navbar.classList.add('scrolled');
+      navbar.classList.add("scrolled");
     } else {
-      navbar.classList.remove('scrolled');
+      navbar.classList.remove("scrolled");
     }
   };
 
-  window.addEventListener('scroll', handleScroll, { passive: true });
+  window.addEventListener("scroll", handleScroll, { passive: true });
   handleScroll();
 
-  // Menú móvil toggle
   let isOpen = false;
-  navToggle?.addEventListener('click', () => {
+  navToggle?.addEventListener("click", () => {
     if (!mobileNav || !bars) return;
     isOpen = !isOpen;
-    mobileNav.style.maxHeight = isOpen ? `${mobileNav.scrollHeight}px` : '0';
-    navToggle.setAttribute('aria-expanded', String(isOpen));
+    mobileNav.style.maxHeight = isOpen ? `${mobileNav.scrollHeight}px` : "0";
+    navToggle.setAttribute("aria-expanded", String(isOpen));
 
     if (isOpen) {
-      bars[0].style.transform = 'translateY(8px) rotate(45deg)';
-      bars[1].style.opacity = '0';
-      bars[2].style.transform = 'translateY(-8px) rotate(-45deg)';
+      bars[0].style.transform = "translateY(8px) rotate(45deg)";
+      bars[1].style.opacity = "0";
+      bars[2].style.transform = "translateY(-8px) rotate(-45deg)";
     } else {
-      bars[0].style.transform = '';
-      bars[1].style.opacity = '1';
-      bars[2].style.transform = '';
+      bars[0].style.transform = "";
+      bars[1].style.opacity = "1";
+      bars[2].style.transform = "";
     }
   });
 
-  // Cerrar menú móvil al hacer click en un enlace
-  mobileNav?.querySelectorAll('a').forEach((link) => {
-    link.addEventListener('click', () => {
+  mobileNav?.querySelectorAll("a").forEach((link) => {
+    link.addEventListener("click", () => {
       if (!mobileNav || !bars || !navToggle) return;
       isOpen = false;
-      mobileNav.style.maxHeight = '0';
-      navToggle.setAttribute('aria-expanded', 'false');
-      bars[0].style.transform = '';
-      bars[1].style.opacity = '1';
-      bars[2].style.transform = '';
+      mobileNav.style.maxHeight = "0";
+      navToggle.setAttribute("aria-expanded", "false");
+      bars[0].style.transform = "";
+      bars[1].style.opacity = "1";
+      bars[2].style.transform = "";
     });
   });
 
-  // Highlight del enlace activo según el scroll
-  const sections = document.querySelectorAll<HTMLElement>('section[id]');
-  const desktopLinks = document.querySelectorAll<HTMLAnchorElement>('#desktopNav .nav-link');
+  const sections = document.querySelectorAll<HTMLElement>("section[id]");
+  const desktopLinks = document.querySelectorAll<HTMLAnchorElement>(
+    "#desktopNav .nav-link",
+  );
 
   const updateActiveLink = () => {
-    let currentId = '';
+    let currentId = "";
     const scrollPos = window.scrollY + 120;
 
     sections.forEach((section) => {
@@ -254,11 +253,11 @@ import { PERSONAL_INFO, NAV_LINKS } from '../constants';
     });
 
     desktopLinks.forEach((link) => {
-      const href = link.getAttribute('href');
-      link.classList.toggle('active', href === `#${currentId}`);
+      const href = link.getAttribute("href");
+      link.classList.toggle("active", href === `#${currentId}`);
     });
   };
 
-  window.addEventListener('scroll', updateActiveLink, { passive: true });
+  window.addEventListener("scroll", updateActiveLink, { passive: true });
   updateActiveLink();
 </script>

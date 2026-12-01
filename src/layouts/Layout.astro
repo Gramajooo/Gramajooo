@@ -1,6 +1,6 @@
 ---
-import '../styles/global.css';
-import { PERSONAL_INFO } from '../constants';
+import "../styles/global.css";
+import { PERSONAL_INFO } from "../constants";
 
 interface Props {
   title?: string;
@@ -13,7 +13,7 @@ const {
 } = Astro.props;
 ---
 
-<!DOCTYPE html>
+<!doctype html>
 <html lang="es" class="dark">
   <head>
     <meta charset="UTF-8" />
@@ -30,50 +30,84 @@ const {
       href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
       crossorigin="anonymous"
     />
-    <!-- Theme Script to prevent FOUC -->
     <script is:inline>
-      const savedTheme = typeof localStorage !== 'undefined' ? localStorage.getItem('theme') : null;
-      if (savedTheme === 'light') {
-        document.documentElement.classList.add('light');
-        document.documentElement.classList.remove('dark');
+      const savedTheme =
+        typeof localStorage !== "undefined"
+          ? localStorage.getItem("theme")
+          : null;
+      if (savedTheme === "light") {
+        document.documentElement.classList.add("light");
+        document.documentElement.classList.remove("dark");
       } else {
-        document.documentElement.classList.add('dark');
-        document.documentElement.classList.remove('light');
+        document.documentElement.classList.add("dark");
+        document.documentElement.classList.remove("light");
       }
     </script>
   </head>
   <body class="bg-bg text-white font-sans">
-    <!-- Ambient orbs -->
-    <div class="orb w-[600px] h-[600px] bg-primary -top-48 -left-48" aria-hidden="true"></div>
-    <div class="orb w-[500px] h-[500px] bg-secondary bottom-[10%] -right-36" aria-hidden="true"></div>
-    <div class="orb w-[400px] h-[400px] bg-accent top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2" aria-hidden="true" style="opacity:0.06"></div>
+    <div
+      class="orb w-[600px] h-[600px] bg-primary -top-48 -left-48"
+      aria-hidden="true"
+    ></div>
+    <div
+      class="orb w-[500px] h-[500px] bg-secondary bottom-[10%] -right-36"
+      aria-hidden="true"
+    ></div>
+    <div
+      class="orb w-[400px] h-[400px] bg-accent top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2"
+      aria-hidden="true"
+      style="opacity:0.06"
+    ></div>
 
     <slot />
 
     <script>
-      // Scroll reveal
       const observer = new IntersectionObserver(
-        (entries) => entries.forEach(e => e.isIntersecting && e.target.classList.add('visible')),
-        { threshold: 0.12 }
+        (entries) =>
+          entries.forEach(
+            (e) => e.isIntersecting && e.target.classList.add("visible"),
+          ),
+        { threshold: 0.12 },
       );
-      document.querySelectorAll('[data-reveal]').forEach(el => observer.observe(el));
+      document
+        .querySelectorAll("[data-reveal]")
+        .forEach((el) => observer.observe(el));
     </script>
 
     <style is:global>
       [data-reveal] {
         opacity: 0;
         transform: translateY(28px);
-        transition: opacity 0.65s ease, transform 0.65s ease;
+        transition:
+          opacity 0.65s ease,
+          transform 0.65s ease;
       }
-      [data-reveal="left"] { transform: translateX(-28px); }
-      [data-reveal="right"] { transform: translateX(28px); }
-      [data-reveal].visible { opacity: 1; transform: none; }
+      [data-reveal="left"] {
+        transform: translateX(-28px);
+      }
+      [data-reveal="right"] {
+        transform: translateX(28px);
+      }
+      [data-reveal].visible {
+        opacity: 1;
+        transform: none;
+      }
 
-      [data-reveal-delay="100"] { transition-delay: 0.1s; }
-      [data-reveal-delay="200"] { transition-delay: 0.2s; }
-      [data-reveal-delay="300"] { transition-delay: 0.3s; }
-      [data-reveal-delay="400"] { transition-delay: 0.4s; }
-      [data-reveal-delay="500"] { transition-delay: 0.5s; }
+      [data-reveal-delay="100"] {
+        transition-delay: 0.1s;
+      }
+      [data-reveal-delay="200"] {
+        transition-delay: 0.2s;
+      }
+      [data-reveal-delay="300"] {
+        transition-delay: 0.3s;
+      }
+      [data-reveal-delay="400"] {
+        transition-delay: 0.4s;
+      }
+      [data-reveal-delay="500"] {
+        transition-delay: 0.5s;
+      }
     </style>
   </body>
 </html>

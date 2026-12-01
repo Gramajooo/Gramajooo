@@ -1,32 +1,27 @@
 ---
-import {
-  FORMACION_TABS,
-  EXPERIENCIA_INFO,
-  SKILLS,
-  CURSOS,
-} from '../constants';
+import { FORMACION_TABS, EXPERIENCIA_INFO, SKILLS, CURSOS } from "../constants";
 ---
 
 <section id="formacion" class="py-24 relative z-10">
   <div class="max-w-6xl mx-auto px-6">
-    <!-- Header -->
     <div class="text-center mb-14" data-reveal>
-      <p class="text-primary text-sm font-semibold tracking-widest uppercase mb-3">Mi perfil profesional</p>
+      <p class="text-primary text-sm font-semibold tracking-widest uppercase mb-3">
+        Mi perfil profesional
+      </p>
       <h2 class="section-title text-white mx-auto after:mx-auto">
         Experiencia &amp; <span class="text-gradient">Skills</span>
       </h2>
     </div>
 
-    <!-- Tab buttons -->
     <div class="flex flex-wrap justify-center gap-2 mb-10" data-reveal>
       {FORMACION_TABS.map((t, i) => (
         <button
           data-tab={t.id}
           class:list={[
-            'tab-btn flex items-center gap-2 px-5 py-2.5 rounded-full text-sm font-semibold transition-all duration-300',
+            "tab-btn flex items-center gap-2 px-5 py-2.5 rounded-full text-sm font-semibold transition-all duration-300",
             i === 0
-              ? 'bg-primary text-white shadow-glow'
-              : 'glass-card text-white/50 hover:text-white border-white/[0.07]',
+              ? "bg-primary text-white shadow-glow"
+              : "glass-card text-white/50 hover:text-white border-white/[0.07]",
           ]}
         >
           <i class={t.icon}></i>
@@ -35,10 +30,7 @@ import {
       ))}
     </div>
 
-    <!-- Tab panels container -->
     <div class="glass-card border-white/[0.06] p-6 sm:p-10 rounded-3xl min-h-[360px]">
-
-      <!-- Experiencia (Tab 1 - Activo por defecto) -->
       <div id="tab-experiencia" class="tab-panel space-y-8">
         <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-6 border-b border-white/[0.08]">
           <div class="flex items-center gap-4">
@@ -49,7 +41,9 @@ import {
               <h3 class="text-2xl font-bold text-white leading-tight">
                 {EXPERIENCIA_INFO.role}
               </h3>
-              <p class="text-white/40 text-sm mt-0.5">Especializada en React &amp; TypeScript</p>
+              <p class="text-white/40 text-sm mt-0.5">
+                Especializada en React &amp; TypeScript
+              </p>
             </div>
           </div>
           <span class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-primary/10 text-primary border border-primary/25 text-xs font-semibold w-fit">
@@ -58,14 +52,12 @@ import {
           </span>
         </div>
 
-        <!-- Descripción principal -->
         <p class="text-white/80 text-base sm:text-lg leading-relaxed">
           {EXPERIENCIA_INFO.description}
         </p>
 
-        <!-- Highlights / Competencias clave -->
         <div class="grid sm:grid-cols-2 gap-4 pt-2">
-          {EXPERIENCIA_INFO.skillsHighlighted.map(item => (
+          {EXPERIENCIA_INFO.skillsHighlighted.map((item) => (
             <div class="glass-card p-5 rounded-2xl border-white/[0.06] hover:border-primary/30 transition-all duration-300">
               <div class="flex items-center gap-2.5 text-primary text-sm font-semibold mb-1.5">
                 <i class="fas fa-check-circle text-xs"></i>
@@ -79,7 +71,6 @@ import {
         </div>
       </div>
 
-      <!-- Skills (Habilidades Técnicas - Sin barras de progreso) -->
       <div id="tab-skills" class="tab-panel hidden space-y-10">
         {Object.entries(SKILLS).map(([cat, items]) => (
           <div>
@@ -88,7 +79,7 @@ import {
               {cat}
             </h3>
             <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-4">
-              {items.map(s => (
+              {items.map((s) => (
                 <div class="skill-card group glass-card p-4 rounded-2xl border-white/[0.07] hover:border-primary/40 flex flex-col items-center justify-center text-center gap-3 transition-all duration-300 hover:-translate-y-1 hover:shadow-glow">
                   <div
                     class="w-12 h-12 rounded-xl flex items-center justify-center text-2xl transition-transform duration-300 group-hover:scale-110"
@@ -106,7 +97,6 @@ import {
         ))}
       </div>
 
-      <!-- Cursos (Formación Complementaria) -->
       <div id="tab-cursos" class="tab-panel hidden space-y-4">
         <h3 class="text-xs font-bold text-white/50 uppercase tracking-widest mb-6 flex items-center gap-2">
           <span class="block w-6 h-0.5 bg-primary rounded"></span>
@@ -134,29 +124,28 @@ import {
           ))}
         </div>
       </div>
-
     </div>
   </div>
 </section>
 
 <script>
-  const buttons = document.querySelectorAll<HTMLButtonElement>('.tab-btn');
-  const panels = document.querySelectorAll<HTMLElement>('.tab-panel');
+  const buttons = document.querySelectorAll<HTMLButtonElement>(".tab-btn");
+  const panels = document.querySelectorAll<HTMLElement>(".tab-panel");
 
   buttons.forEach((btn) => {
-    btn.addEventListener('click', () => {
+    btn.addEventListener("click", () => {
       const target = btn.dataset.tab!;
 
       buttons.forEach((b) => {
         const active = b.dataset.tab === target;
-        b.classList.toggle('bg-primary', active);
-        b.classList.toggle('text-white', active);
-        b.classList.toggle('shadow-glow', active);
-        b.classList.toggle('text-white/50', !active);
+        b.classList.toggle("bg-primary", active);
+        b.classList.toggle("text-white", active);
+        b.classList.toggle("shadow-glow", active);
+        b.classList.toggle("text-white/50", !active);
       });
 
       panels.forEach((p) => {
-        p.classList.toggle('hidden', p.id !== `tab-${target}`);
+        p.classList.toggle("hidden", p.id !== `tab-${target}`);
       });
     });
   });

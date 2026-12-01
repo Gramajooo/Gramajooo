@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Playfair+Display:wght@400;700;900&display=swap');
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Playfair+Display:wght@400;700;900&display=swap");
 
 @tailwind base;
 @tailwind components;
@@ -27,7 +27,9 @@
   body {
     background-color: var(--color-bg);
     color: var(--color-text);
-    transition: background-color 0.3s ease, color 0.3s ease;
+    transition:
+      background-color 0.3s ease,
+      color 0.3s ease;
     @apply antialiased overflow-x-hidden;
   }
 
@@ -53,7 +55,7 @@
   }
 
   .section-title::after {
-    content: '';
+    content: "";
     @apply block w-14 h-1 rounded-full mt-3;
     background: linear-gradient(90deg, #e84393, #7c3aed);
   }
@@ -67,12 +69,12 @@
   .btn-primary {
     @apply inline-flex items-center gap-2 px-7 py-3 rounded-full font-semibold text-white transition-all duration-300 cursor-pointer;
     background: linear-gradient(135deg, #e84393, #7c3aed);
-    box-shadow: 0 4px 24px rgba(232,67,147,0.25);
+    box-shadow: 0 4px 24px rgba(232, 67, 147, 0.25);
   }
 
   .btn-primary:hover {
     @apply -translate-y-0.5;
-    box-shadow: 0 8px 32px rgba(232,67,147,0.4);
+    box-shadow: 0 8px 32px rgba(232, 67, 147, 0.4);
   }
 
   .btn-ghost {
@@ -101,9 +103,6 @@
   }
 }
 
-/* =====================================================
-   LIGHT MODE OVERRIDES
-   ===================================================== */
 html.light {
   color-scheme: light;
 }
@@ -112,27 +111,38 @@ html.light .orb {
   opacity: 0.05;
 }
 
-/* Headings and primary text in light mode */
-html.light .text-white:not(.btn-primary):not(.nav-cta):not(.tab-btn.bg-primary):not(.btn-primary *) {
+html.light
+  .text-white:not(.btn-primary):not(.nav-cta):not(.tab-btn.bg-primary):not(
+    .btn-primary *
+  ) {
   color: #0f172a !important;
 }
 
-/* Opacity tints for text in light mode */
-html.light [class*="text-white/90"] { color: #1e293b !important; }
-html.light [class*="text-white/80"] { color: #334155 !important; }
-html.light [class*="text-white/70"] { color: #475569 !important; }
+html.light [class*="text-white/90"] {
+  color: #1e293b !important;
+}
+html.light [class*="text-white/80"] {
+  color: #334155 !important;
+}
+html.light [class*="text-white/70"] {
+  color: #475569 !important;
+}
 html.light [class*="text-white/60"],
-html.light [class*="text-white/50"] { color: #64748b !important; }
-html.light [class*="text-white/40"] { color: #94a3b8 !important; }
+html.light [class*="text-white/50"] {
+  color: #64748b !important;
+}
+html.light [class*="text-white/40"] {
+  color: #94a3b8 !important;
+}
 html.light [class*="text-white/30"],
-html.light [class*="text-white/20"] { color: #cbd5e1 !important; }
+html.light [class*="text-white/20"] {
+  color: #cbd5e1 !important;
+}
 
-/* Subtle borders in light mode */
 html.light [class*="border-white"] {
   border-color: rgba(15, 23, 42, 0.08) !important;
 }
 
-/* Card backgrounds in light mode */
 html.light .bg-\[\#12121a\] {
   background-color: #f1f5f9 !important;
 }
@@ -145,7 +155,6 @@ html.light .border-bg {
   border-color: #f8fafc !important;
 }
 
-/* Inputs in light mode */
 html.light .form-input {
   background-color: #ffffff !important;
   border-color: #e2e8f0 !important;
@@ -161,7 +170,6 @@ html.light .form-input:focus {
   box-shadow: 0 0 0 2px rgba(232, 67, 147, 0.15) !important;
 }
 
-/* Navbar in light mode */
 html.light #navbar {
   background-color: rgba(255, 255, 255, 0.9) !important;
   border-bottom: 1px solid rgba(15, 23, 42, 0.08) !important;
@@ -215,7 +223,6 @@ html.light .mobile-link:hover {
   color: #e84393 !important;
 }
 
-/* Floating bubbles in light mode */
 html.light .bubble-chip {
   background: rgba(255, 255, 255, 0.75) !important;
   border-color: rgba(15, 23, 42, 0.08) !important;
@@ -231,7 +238,6 @@ html.light .bubble-chip span {
   color: #1e293b !important;
 }
 
-/* Sun / Moon icons visibility & Dark mode toggle styling */
 html.dark .moon-icon {
   display: block;
 }

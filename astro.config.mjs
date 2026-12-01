@@ -1,8 +1,11 @@
-import { defineConfig } from 'astro/config';
-import tailwind from '@astrojs/tailwind';
+import tailwind from "@astrojs/tailwind";
+import { defineConfig, passthroughImageService } from "astro/config";
 
 export default defineConfig({
+  site: "https://gramajooo.github.io",
+  base: "/Gramajooo/",
   integrations: [tailwind()],
-  site: 'https://gramajooo.github.io',
+  image: {
+    service: passthroughImageService(),
+  },
 });
-
