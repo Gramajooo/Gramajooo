@@ -8,7 +8,7 @@
 
 Hola, soy **Jimena Gramajo**, Desarrolladora Frontend con 4 años de experiencia construyendo aplicaciones web con React y TypeScript. Experiencia en desarrollo de funcionalidades administrativas, dashboards, tablas de datos, formularios y componentes orientados a mejorar la experiencia de usuario. Con conocimientos complementarios de Next.js y diseño UI/UX con Figma.
 
-🌐 **Demo:** [gramajooo.github.io](https://gramajooo.github.io/Gramajooo/)
+🌐 **Web:** [gramajooo.github.io](https://gramajooo.github.io/Gramajooo/)
 
 🎨 **Portafolio de diseños:** [Behance](https://www.behance.net/gramajooo)
 
